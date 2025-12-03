@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda - Naturalis</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="logo">
+    <img src="logo.jpg" alt="Naturalis Logo"></a>
+</div>
+    <div class="logo">NATURALIS</div>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrusel.html">Carrusel</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="blog.html">Blog</a>
+        <a href="reseñas.html">Reseñas</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+    <h2 style="text-align:center; margin:20px 0;">Tienda Naturalis</h2>
+    <div id="contenedor-tienda" class="productos-grid"></div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© Naturalis 2025 — Todos los derechos reservados</p>
+        <p>🌿 Productos ecológicos y sostenibles</p>
+     <div class="redes">
+            <a href="https://youtube.com/@naturalis.504?si=PPRvpcE9ByUS3Rw2">Youtube</a> | 
+            <a href="https://www.instagram.com/naturalis504?igsh=dTBwZWYxMXp0bDNz">Instagram</a> | 
+            <a href="https://www.tiktok.com/@naturalis..504?_r=1&_t=ZS-91XhSgmMKXo">TikTok</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+}
+
+// Lista de productos (puede ser la misma que en productos.html)
+const listaProductos = [
+    { id: 1, nombre: "Aceite de Oliva", precio: 12.99 },
+    { id: 2, nombre: "Jabón Natural", precio: 5.49 },
+    { id: 3, nombre: "Miel Ecológica", precio: 9.99 },
+    { id: 4, nombre: "Té Verde Orgánico", precio: 7.99 },
+    { id: 5, nombre: "Bálsamo Labial", precio: 4.99 },
+    { id: 6, nombre: "Crema Facial", precio: 14.99 }
+];
+
+function mostrarTienda() {
+    const contenedor = document.getElementById("contenedor-tienda");
+    contenedor.innerHTML = "";
+
+    listaProductos.forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+            <h4>${prod.nombre}</h4>
+            <p>Precio: $${prod.precio}</p>
+            <label>Cantidad: 
+                <input type="number" min="1" value="1" id="cantidad-${prod.id}">
+            </label><br><br>
+            <button onclick="agregarAlCarritoTienda(${prod.id})">Agregar al carrito</button>
+            <button onclick="agregarAWishlistTienda(${prod.id})">Agregar a wishlist</button>
+        `;
+        contenedor.appendChild(div);
+    });
+}
+
+// Funciones para agregar productos desde Tienda
+function agregarAlCarritoTienda(id) {
+    const prod = listaProductos.find(p => p.id === id);
+    const cantidad = parseInt(document.getElementById(`cantidad-${id}`).value);
+    if(prod && cantidad > 0){
+        agregarAlCarrito({...prod, cantidad});
+    } else {
+        alert("Cantidad inválida");
+    }
+}
+
+function agregarAWishlistTienda(id) {
+    const prod = listaProductos.find(p => p.id === id);
+    if(prod){
+        agregarAWishlist(prod);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    mostrarUsuario();
+    mostrarTienda();
+});
+</script>
+</body>
+</html>
+

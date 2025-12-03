@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Naturalis</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    body{font-family: Arial; padding:20px; background:#f9f9f9;}
+    h2{text-align:center;}
+    table{width:100%; border-collapse: collapse; margin-bottom: 20px;}
+    th,td{border:1px solid #ccc; padding:10px; text-align:left;}
+    th{background-color:#f4f4f4;}
+    .totales{margin:20px 0; font-weight:bold;}
+    .cerrar-sesion{cursor:pointer; color:red; text-decoration:underline; float:right;}
+    .reseña{border:1px solid #ccc;padding:10px;margin:10px 0;border-radius:5px; display:flex; justify-content: space-between; background:#fff;}
+    .usuario{font-weight:bold;}
+    .btnEliminar{background:red;color:white;border:none;padding:5px 10px;cursor:pointer;border-radius:3px;}
+    #horaActual{font-weight:bold; margin-bottom:10px; display:block; text-align:right;}
+</style>
+</head>
+<body>
+<h2>Panel de Administración</h2>
+<span class="cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</span>
+
+<!-- Hora actual -->
+<div id="horaActual"></div>
+
+<!-- Total reseñas -->
+<div class="totales" id="totalReseñas">Total de reseñas: 0</div>
+
+<h3>Reseñas de Usuarios</h3>
+<div id="contenedorReseñas"></div>
+
+<script>
+// Validar admin
+const usuarioLogueado = localStorage.getItem("usuarioLogueado");
+const rolUsuario = localStorage.getItem("rolUsuario");
+if(!usuarioLogueado || rolUsuario!=="admin"){
+    alert("Acceso denegado");
+    window.location.href = "login.html";
+}
+
+// Cerrar sesión
+function cerrarSesion(){
+    localStorage.removeItem("usuarioLogueado");
+    localStorage.removeItem("rolUsuario");
+    alert("Sesión cerrada");
+    window.location.href = "index.html";
+}
+
+// Mostrar hora actual
+function mostrarHora(){
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString();
+    document.getElementById("horaActual").textContent = "Hora actual: " + hora;
+}
+setInterval(mostrarHora, 1000); // Actualiza cada segundo
+mostrarHora(); // Mostrar inmediatamente
+
+// Cargar reseñas admin
+function cargarReseñasAdmin(){
+    const contenedor = document.getElementById("contenedorReseñas");
+    const reseñas = JSON.parse(localStorage.getItem("reseñas")) || [];
+    contenedor.innerHTML = "";
+
+    // Actualizar total de reseñas
+    document.getElementById("totalReseñas").textContent = "Total de reseñas: " + reseñas.length;
+
+    if(reseñas.length===0){
+        contenedor.innerHTML = "<p>No hay reseñas</p>";
+        return;
+    }
+
+    reseñas.forEach((r,index)=>{
+        const div = document.createElement("div");
+        div.className = "reseña";
+        div.innerHTML = `
+            <div>
+                <span class="usuario">${r.usuario}</span> 
+                (${new Date(r.fecha).toLocaleString()}):<br>
+                ${r.texto}
+            </div>
+            <button class="btnEliminar" onclick="eliminarReseña(${index})">Eliminar</button>`;
+        contenedor.appendChild(div);
+    });
+}
+
+// Eliminar reseña
+function eliminarReseña(index){
+    let reseñas = JSON.parse(localStorage.getItem("reseñas")) || [];
+    reseñas.splice(index,1);
+    localStorage.setItem("reseñas", JSON.stringify(reseñas));
+    cargarReseñasAdmin();
+}
+
+document.addEventListener("DOMContentLoaded", cargarReseñasAdmin);
+</script>
+</body>
+</html>

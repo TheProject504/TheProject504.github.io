@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reseñas - Naturalis</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    form { max-width: 500px; margin: 0 auto 20px; display: flex; flex-direction: column; gap: 10px; }
+    input, textarea { padding: 10px; width: 100%; }
+    button { padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background-color: #45a049; }
+    .reseña { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px; position: relative; }
+    .usuario { font-weight: bold; }
+    img { max-width: 100%; margin-top: 10px; border-radius: 5px; }
+    .btnEliminar { position: absolute; top: 10px; right: 10px; background:red;color:white;border:none;padding:5px 10px;cursor:pointer;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+    <img src="logo.jpg" alt="Naturalis Logo"></a>
+</div>
+    <div class="logo">NATURALIS</div>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="carrusel.html">Carrusel</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="blog.html">Blog</a>
+        <a href="reseñas.html">Reseñas</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Deja tu reseña</h2>
+
+    <form id="formReseña">
+        <input type="text" id="usuarioNombre" placeholder="Tu nombre" required>
+        <input type="text" id="titulo" placeholder="Título de tu reseña" required>
+        <textarea id="contenido" placeholder="Escribe tu reseña aquí" rows="4" required></textarea>
+        <input type="url" id="imagenURL" placeholder="URL de imagen opcional">
+        <button type="submit">Enviar Reseña</button>
+    </form>
+
+    <div id="contenedor-reseñas"></div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© Naturalis 2025 — Todos los derechos reservados</p>
+        <p>🌿 Productos ecológicos y sostenibles</p>
+    </div>
+    <div class="redes">
+            <a href="https://youtube.com/@naturalis.504?si=PPRvpcE9ByUS3Rw2">Youtube</a> | 
+            <a href="https://www.instagram.com/naturalis504?igsh=dTBwZWYxMXp0bDNz">Instagram</a> | 
+            <a href="https://www.tiktok.com/@naturalis..504?_r=1&_t=ZS-91XhSgmMKXo">TikTok</a>
+        </div>
+</footer>
+
+</body>
+</html>
+

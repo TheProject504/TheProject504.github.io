@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - Naturalis</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .usuario-info { margin-left: 20px; font-weight: bold; }
+        .cerrar-sesion { margin-left: 10px; cursor: pointer; color: red; text-decoration: underline; }
+        .productos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .producto { border: 1px solid #ccc; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">
+    <img src="logo.jpg" alt="Naturalis Logo"></a>
+</div>
+    <div class="logo">NATURALIS</div>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="carrusel.html">Carrusel</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="blog.html">Blog</a>
+        <a href="reseñas.html">Reseñas</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="contacto.html">Contacto</a>
+        <span id="menu-usuario"></span>
+    </nav>
+</header>
+
+<main>
+    <h2 style="text-align:center; margin:20px 0;">Mi Carrito</h2>
+    <div id="carrito-contenedor" class="productos-grid"></div>
+    <div id="total-container" style="text-align:center; margin:20px;">
+        <h3>Total: $<span id="total">0.00</span></h3>
+        <label for="formaPago">Selecciona forma de pago:</label>
+        <select id="formaPago">
+            <option value="tarjeta">Tarjeta de Crédito</option>
+            <option value="paypal">PayPal</option>
+            <option value="transferencia">Transferencia Bancaria</option>
+        </select><br><br>
+        <button id="btnPagar">Pagar</button>
+    </div>
+    <p id="mensaje" style="color:red; text-align:center;"></p>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© Naturalis 2025 — Todos los derechos reservados</p>
+        <p>🌿 Productos ecológicos y sostenibles</p>
+         <div class="redes">
+            <a href="https://youtube.com/@naturalis.504?si=PPRvpcE9ByUS3Rw2">Youtube</a> | 
+            <a href="https://www.instagram.com/naturalis504?igsh=dTBwZWYxMXp0bDNz">Instagram</a> | 
+            <a href="https://www.tiktok.com/@naturalis..504?_r=1&_t=ZS-91XhSgmMKXo">TikTok</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+}
+
+// Usuario logueado
+const usuarioLogueado = localStorage.getItem("usuarioLogueado");
+const rolUsuario = localStorage.getItem("rolUsuario");
+const menuUsuario = document.getElementById("menu-usuario");
+
+if(usuarioLogueado){
+    menuUsuario.innerHTML = `<span class="usuario-info">${usuarioLogueado} (${rolUsuario})</span>
+                             ${rolUsuario==='admin'?'<a href="admin.html">Admin</a>':''}
+                             <span class="cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</span>`;
+} else {
+    menuUsuario.innerHTML = `<a href="login.html">Login</a>`;
+}
+
+function cerrarSesion(){
+    localStorage.removeItem("usuarioLogueado");
+    localStorage.removeItem("rolUsuario");
+    alert("Sesión cerrada");
+    window.location.href = "index.html";
+}
+
+// Validar login para pagar
+if(!usuarioLogueado){
+    alert("Debes iniciar sesión para pagar");
+    window.location.href = "login.html";
+}
+
+// Carrito
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function mostrarCarrito(){
+    const contenedor = document.getElementById("carrito-contenedor");
+    contenedor.innerHTML = "";
+    let total = 0;
+
+    if(carrito.length === 0){
+        contenedor.innerHTML = "<p style='text-align:center;'>El carrito está vacío</p>";
+    }
+
+    carrito.forEach((prod, index) => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `<h4>${prod.nombre}</h4>
+                         <p>Precio: $${prod.precio}</p>
+                         <label>Cantidad: <input type="number" min="1" value="${prod.cantidad}" id="cantidad-${index}"></label><br><br>
+                         <button onclick="eliminarProducto(${index})">Eliminar</button>`;
+        contenedor.appendChild(div);
+        total += prod.precio * prod.cantidad;
+    });
+
+    document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function eliminarProducto(index){
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+// Pago
+document.getElementById("btnPagar").addEventListener("click", function(){
+    for(let i=0;i<carrito.length;i++){
+        const cantidad = parseInt(document.getElementById(`cantidad-${i}`).value);
+        if(isNaN(cantidad) || cantidad<1){ alert("Cantidad inválida"); return; }
+        carrito[i].cantidad = cantidad;
+    }
+
+    if(carrito.length===0){ alert("No hay productos en el carrito"); return; }
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    const formaPago = document.getElementById("formaPago").value;
+    alert(`Pago realizado con éxito usando ${formaPago}`);
+
+    // Guardar compra en historial
+    let historial = JSON.parse(localStorage.getItem("historialCompras")) || [];
+    historial.push({
+        usuario: usuarioLogueado,
+        productos: carrito,
+        total: carrito.reduce((sum,p)=>sum+p.precio*p.cantidad,0),
+        fecha: new Date().toISOString()
+    });
+    localStorage.setItem("historialCompras", JSON.stringify(historial));
+
+    carrito = [];
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+
+    window.location.href = "confirmacion.html";
+});
+
+document.addEventListener("DOMContentLoaded", mostrarCarrito);
+</script>
+</body>
+</html>

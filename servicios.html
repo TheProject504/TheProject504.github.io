@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios - Naturalis</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="logo">
+    <img src="logo.jpg" alt="Naturalis Logo"></a>
+</div>
+    <div class="logo">NATURALIS</div>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="carrusel.html">Carrusel</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="blog.html">Blog</a>
+        <a href="reseñas.html">Reseñas</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+
+<main>
+    <h2 style="text-align:center; margin:20px 0;">Nuestros Servicios</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Asesoría Natural</h3>
+            <p>Te ayudamos a elegir los productos naturales adecuados para tu estilo de vida.</p>
+        </div>
+        <div class="card">
+            <h3>Entrega a domicilio</h3>
+            <p>Recibe tus productos Naturalis en la comodidad de tu hogar.</p>
+        </div>
+        <div class="card">
+            <h3>Talleres Ecológicos</h3>
+            <p>Aprende a vivir de forma sostenible con nuestros talleres y cursos.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© Naturalis 2025 — Todos los derechos reservados</p>
+        <p>🌿 Productos ecológicos y sostenibles</p>
+     <div class="redes">
+            <a href="https://youtube.com/@naturalis.504?si=PPRvpcE9ByUS3Rw2">Youtube</a> | 
+            <a href="https://www.instagram.com/naturalis504?igsh=dTBwZWYxMXp0bDNz">Instagram</a> | 
+            <a href="https://www.tiktok.com/@naturalis..504?_r=1&_t=ZS-91XhSgmMKXo">TikTok</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

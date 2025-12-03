@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeta de Amor Redondo</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    perspective: 1000px;
+  }
+
+  .planet {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: url('file:///mnt/data/b7417a7d-beb4-4f66-b6ce-435a84d6d9fe.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset -20px -20px 60px rgba(0,0,0,0.5),
+                inset 20px 20px 40px rgba(255,255,255,0.2),
+                0 0 50px rgba(255, 77, 128, 0.8);
+    transform-style: preserve-3d;
+    animation: rotatePlanet 10s linear infinite;
+  }
+
+  @keyframes rotatePlanet {
+    0% { transform: rotateY(0deg) rotateX(0deg); }
+    100% { transform: rotateY(360deg) rotateX(20deg); }
+  }
+
+  /* Corazones flotantes */
+  .heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: red;
+    clip-path: polygon(
+      50% 0%, 61% 13%, 75% 13%, 87% 25%, 87% 38%, 75% 50%,
+      50% 80%, 25% 50%, 13% 38%, 13% 25%, 25% 13%, 39% 13%
+    );
+    animation: floatHeart 6s ease-in-out infinite;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translate3d(0,0,0) rotate(0deg); opacity:0; }
+    10% { opacity:1; }
+    50% { transform: translate3d(0,-150px,0) rotate(180deg); opacity:0.8; }
+    100% { transform: translate3d(0,-300px,0) rotate(360deg); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="planet"></div>
+  <!-- Corazones flotantes -->
+  <div class="heart" style="left:20%; animation-delay:0s;"></div>
+  <div class="heart" style="left:50%; animation-delay:1s;"></div>
+  <div class="heart" style="left:70%; animation-delay:2s;"></div>
+  <div class="heart" style="left:35%; animation-delay:3s;"></div>
+  <div class="heart" style="left:60%; animation-delay:4s;"></div>
+</div>
+
+</body>
+</html>
